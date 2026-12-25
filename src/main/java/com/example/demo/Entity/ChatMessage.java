@@ -13,6 +13,7 @@ public class ChatMessage {
     private Long id;
 
     private String sender;
+    private Long senderId;
 
     private String message;
     private String fileName;
@@ -41,6 +42,9 @@ public class ChatMessage {
     ) {
         this.sender = sender;
     }
+
+    public Long getSenderId() { return senderId; }
+    public void setSenderId(Long senderId) { this.senderId = senderId; }
 
     public String getMessage() {
         return message;

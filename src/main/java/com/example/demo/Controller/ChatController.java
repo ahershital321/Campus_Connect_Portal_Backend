@@ -34,6 +34,7 @@ public class ChatController {
         ChatMessage item = new ChatMessage();
         item.setMessage(message == null ? "" : message.strip());
         item.setSender(profile.name());
+        item.setSenderId(profile.id());
         return service.upload(item, file);
     }
 
