@@ -17,6 +17,7 @@ public class Note {
     private String title;
 
     private String fileName;
+    private String storedFileName;
 
     public Note() {
     }
@@ -58,4 +59,7 @@ public class Note {
     ) {
         this.fileName = fileName;
     }
+
+    public String getStoredFileName() { return storedFileName; }
+    public void setStoredFileName(String storedFileName) { this.storedFileName = storedFileName; }
 }

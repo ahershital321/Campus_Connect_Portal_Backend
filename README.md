@@ -46,6 +46,8 @@ Authentication uses an HTTP session cookie. Registration and login are public. D
 | `POST`, `DELETE` | `/api/notes` | Add and remove note records |
 | `POST` | `/api/events` | Add a campus event |
 
+Study notes accept a PDF upload as multipart form data, up to 10 MB. Files are stored under `uploads/notes` by default. Set `NOTES_STORAGE_DIR` to choose a persistent storage directory. Signed-in users can download a note with `GET /api/notes/{id}/file`.
+
 Passwords for new accounts are hashed. Existing accounts using the original plaintext password column are upgraded on successful login.
 
 ## Build
