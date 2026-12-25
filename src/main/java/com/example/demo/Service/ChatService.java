@@ -39,6 +39,9 @@ public class ChatService {
     }
 
     public ChatMessage upload(ChatMessage message, MultipartFile file) {
+        if (message.getMessage() != null && message.getMessage().length() > 2000) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Messages must be 2,000 characters or fewer.");
+        }
         if (file != null && !file.isEmpty()) {
             if (file.getSize() > 25L * 1024 * 1024) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Attachments must be 25 MB or smaller.");
