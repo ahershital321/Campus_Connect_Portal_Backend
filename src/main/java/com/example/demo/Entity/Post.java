@@ -20,6 +20,9 @@ public class Post {
 
     private int likes;
     private Long ownerId;
+    private String storedMediaFileName;
+    private String mediaFileName;
+    private String mediaType;
 
     public Post() {
     }
@@ -74,4 +77,10 @@ public class Post {
 
     public Long getOwnerId() { return ownerId; }
     public void setOwnerId(Long ownerId) { this.ownerId = ownerId; }
+    public String getStoredMediaFileName() { return storedMediaFileName; }
+    public void setStoredMediaFileName(String storedMediaFileName) { this.storedMediaFileName = storedMediaFileName; }
+    public String getMediaFileName() { return mediaFileName; }
+    public void setMediaFileName(String mediaFileName) { this.mediaFileName = mediaFileName; }
+    public String getMediaType() { return mediaType; }
+    public void setMediaType(String mediaType) { this.mediaType = mediaType; }
 }
