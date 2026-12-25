@@ -18,6 +18,10 @@ public class Event {
 
     private String date;
 
+    private String fileName;
+    private String storedFileName;
+    private String mediaType;
+
     public Event() {
     }
 
@@ -58,4 +62,11 @@ public class Event {
     ) {
         this.date = date;
     }
+
+    public String getFileName() { return fileName; }
+    public void setFileName(String fileName) { this.fileName = fileName; }
+    public String getStoredFileName() { return storedFileName; }
+    public void setStoredFileName(String storedFileName) { this.storedFileName = storedFileName; }
+    public String getMediaType() { return mediaType; }
+    public void setMediaType(String mediaType) { this.mediaType = mediaType; }
 }
