@@ -19,6 +19,7 @@ public class Post {
     private String author;
 
     private int likes;
+    private Long ownerId;
 
     public Post() {
     }
@@ -70,4 +71,7 @@ public class Post {
     ) {
         this.likes = likes;
     }
+
+    public Long getOwnerId() { return ownerId; }
+    public void setOwnerId(Long ownerId) { this.ownerId = ownerId; }
 }
