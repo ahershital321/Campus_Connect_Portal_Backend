@@ -48,6 +48,8 @@ Authentication uses an HTTP session cookie. Registration and login are public. D
 
 Study notes accept a PDF upload as multipart form data, up to 10 MB. Files are stored under `uploads/notes` by default. Set `NOTES_STORAGE_DIR` to choose a persistent storage directory. Signed-in users can download a note with `GET /api/notes/{id}/file`.
 
+Student chat is a shared campus group chat. Messages support text, JPEG, PNG, GIF, WebP, MP4, WebM and PDF attachments up to 25 MB. Files are stored under `uploads/chat` by default. Set `CHAT_STORAGE_DIR` to choose another storage directory. Signed-in students can view shared images and videos or download shared PDFs.
+
 Passwords for new accounts are hashed. Existing accounts using the original plaintext password column are upgraded on successful login.
 
 ## Build

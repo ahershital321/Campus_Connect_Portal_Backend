@@ -15,6 +15,9 @@ public class ChatMessage {
     private String sender;
 
     private String message;
+    private String fileName;
+    private String storedFileName;
+    private String mediaType;
 
     public ChatMessage() {
     }
@@ -48,4 +51,11 @@ public class ChatMessage {
     ) {
         this.message = message;
     }
+
+    public String getFileName() { return fileName; }
+    public void setFileName(String fileName) { this.fileName = fileName; }
+    public String getStoredFileName() { return storedFileName; }
+    public void setStoredFileName(String storedFileName) { this.storedFileName = storedFileName; }
+    public String getMediaType() { return mediaType; }
+    public void setMediaType(String mediaType) { this.mediaType = mediaType; }
 }
