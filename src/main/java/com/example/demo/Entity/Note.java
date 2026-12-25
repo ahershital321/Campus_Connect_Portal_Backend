@@ -18,6 +18,8 @@ public class Note {
 
     private String fileName;
     private String storedFileName;
+    private Long ownerId;
+    private String ownerName;
 
     public Note() {
     }
@@ -62,4 +64,8 @@ public class Note {
 
     public String getStoredFileName() { return storedFileName; }
     public void setStoredFileName(String storedFileName) { this.storedFileName = storedFileName; }
+    public Long getOwnerId() { return ownerId; }
+    public void setOwnerId(Long ownerId) { this.ownerId = ownerId; }
+    public String getOwnerName() { return ownerName; }
+    public void setOwnerName(String ownerName) { this.ownerName = ownerName; }
 }

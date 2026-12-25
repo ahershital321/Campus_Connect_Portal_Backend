@@ -27,10 +27,13 @@ public class NoteController {
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
-    public Note create(@Valid @ModelAttribute Input input, @RequestPart("file") MultipartFile file) {
+    public Note create(@Valid @ModelAttribute Input input, @RequestPart("file") MultipartFile file,
+                       @SessionAttribute("profile") AuthController.Profile profile) {
         Note item = new Note();
         item.setSubject(input.subject().strip());
         item.setTitle(input.title().strip());
+        item.setOwnerId(profile.id());
+        item.setOwnerName(profile.name());
         return service.upload(item, file);
     }
 
@@ -44,7 +47,8 @@ public class NoteController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
-        service.deleteNote(id);
+    public void delete(@PathVariable Long id,
+                       @SessionAttribute("profile") AuthController.Profile profile) {
+        service.deleteNote(id, profile.id());
     }
 }

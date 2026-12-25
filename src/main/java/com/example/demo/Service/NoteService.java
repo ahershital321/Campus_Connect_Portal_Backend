@@ -75,8 +75,12 @@ public List<Note> getAllNotes() {
     return repository.findAll();
 }
 
-public void deleteNote(Long id) {
-    repository.findById(id).ifPresent(note -> {
+public void deleteNote(Long id, Long ownerId) {
+    Note note = repository.findById(id).orElseThrow(() ->
+            new ResponseStatusException(HttpStatus.NOT_FOUND, "Note not found."));
+    if (note.getOwnerId() == null || !note.getOwnerId().equals(ownerId)) {
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the person who shared this note can delete it.");
+    }
         if (note.getStoredFileName() != null) {
             try {
                 Files.deleteIfExists(Path.of(storageDirectory).toAbsolutePath().normalize()
@@ -86,8 +90,7 @@ public void deleteNote(Long id) {
                         "Could not remove the PDF.", ex);
             }
         }
-        repository.delete(note);
-    });
+    repository.delete(note);
 }
 
 
